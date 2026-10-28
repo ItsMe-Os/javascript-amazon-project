@@ -1,3 +1,14 @@
+export function getProduct(productId){
+    // Find the matching product
+  const matchingProduct = products.find((product) => {
+    return product.id === productId;
+  });
+
+  if (!matchingProduct) {
+    return;
+  }
+  return matchingProduct;
+};
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",

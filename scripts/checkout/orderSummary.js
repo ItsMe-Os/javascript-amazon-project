@@ -5,10 +5,10 @@ import {
   updateDeliveryOption
 } from '../../data/cart.js';
 
-import { products } from '../../data/products.js';
+import { products,getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
-import { deliveryOptions } from '../../data/deliveryOptions.js';
+import { deliveryOptions,getDeliveryOption} from '../../data/deliveryOptions.js';
 
 // Generate and render the order summary
 export function renderOrderSummary() {
@@ -18,19 +18,11 @@ export function renderOrderSummary() {
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
 
-    // Find the matching product
-    const matchingProduct = products.find((product) => {
-      return product.id === productId;
-    });
+    const matchingProduct = getProduct(productId);
 
-    if (!matchingProduct) {
-      return;
-    }
-
+    const deliveryOptionId = cartItem.deliveryOptionId; 
     // Find the selected delivery option
-    const deliveryOption = deliveryOptions.find((option) => {
-      return option.id === String(cartItem.deliveryOptionId);
-    });
+    const deliveryOption = getDeliveryOption(deliveryOptionId);
 
     if (!deliveryOption) {
       throw new Error(
