@@ -12,6 +12,7 @@ import { deliveryOptions } from '../data/deliveryOptions.js';
 
 // Generate and render the order summary
 function renderOrderSummary() {
+    
   let cartSummaryHTML = '';
 
   cart.forEach((cartItem) => {
