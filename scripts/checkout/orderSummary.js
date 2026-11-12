@@ -41,7 +41,9 @@ export function renderOrderSummary() {
 
     // Generate HTML for this cart item
     cartSummaryHTML += `
-      <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
+      <div class="cart-item-container
+        js-cart-item-container
+      js-cart-item-container-${matchingProduct.id}">
         <div class="delivery-date">
           Delivery date: ${dateString}
         </div>
@@ -53,7 +55,8 @@ export function renderOrderSummary() {
           >
 
           <div class="cart-item-details">
-            <div class="product-name">
+            <div class="product-name 
+              js-product-quantity-${matchingProduct.id}">
               ${matchingProduct.name}
             </div>
 
